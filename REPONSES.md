@@ -22,7 +22,7 @@ Le workflow est déclenché par un `push` sur `main` ou une `pull_request`. Il s
 `permissions: contents: read` applique le principe des moindres privilèges : le workflow ne peut pas modifier le dépôt, les packages ou d'autres ressources sans autorisation. Des droits plus larges augmentent les dégâts possibles en cas de compromission.
 
 ## F1
-Une ligne d'échec typique est semblable à : `AssertionError: 5 != 3` ou `FAILED tests/test_tickets.py - AssertionError`. `git revert` crée un nouveau commit qui annule les changements tout en conservant l'historique partagé, contrairement à une réécriture locale de l'historique.
+Ligne exacte relevée dans le journal GitHub Actions : `AssertionError: 3 != 5`. Elle est précédée de `FAIL: test_haute (test_tickets.TestPriorite.test_haute)`. `git revert` est préférable à la suppression d'un commit déjà poussé : il crée un nouveau commit d'annulation, préserve l'historique partagé et permet à toute personne ayant récupéré le dépôt de comprendre la correction.
 
 ## G
 Le schéma `commit -> test -> déploiement` et le tableau des étapes sont présents dans `PIPELINE.md`. L'analyse critique de l'utilisation de l'IA est présente dans `IA.md`.
